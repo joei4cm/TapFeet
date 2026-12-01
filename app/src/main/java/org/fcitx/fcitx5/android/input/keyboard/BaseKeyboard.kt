@@ -429,20 +429,22 @@ abstract class BaseKeyboard(
         return keys.getOrNull(idx)
     }
 
-    /** Soft prior array aligned with [keys], or null when no pinyin buffer is pending. */
+    /** Soft prior array aligned with [keys], or null when no pinyin preedit tail is active. */
     private fun syllablePriorsFor(keys: List<KeyView>): FloatArray? {
-        if (!SoftTypoSession.isActive() || !SoftTypoSession.hasPending()) return null
-        val prefix = SoftTypoSession.latin()
+        val prefix = SoftPinyinPrefix.currentPrefix()
         if (prefix.isEmpty()) return null
+        val mask = SoftPinyinPrefix.allowedNextMask(prefix)
+        if (mask == 0) return null
         return FloatArray(keys.size) { i ->
             val ch = letterOf(keys[i]) ?: return@FloatArray 0f
-            SoftPinyinTypo.nextLetterPrior(prefix, ch)
+            if ((mask and (1 shl (ch - 'a'))) != 0) 0f else 1f
         }
     }
 
     private fun letterOf(view: KeyView): Char? {
         val text = (view.def as? KeyDef.Appearance.Text)?.displayText ?: return null
-        val c = text.firstOrNull()?.lowercaseChar() ?: return null
+        if (text.length != 1) return null
+        val c = text[0].lowercaseChar()
         return c.takeIf { it in 'a'..'z' }
     }
 
