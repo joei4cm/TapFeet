@@ -42,10 +42,11 @@ object KeyHitResolver {
 
     /**
      * Extra distance (fraction of key width) added when a soft prior marks a key unlikely.
-     * Tips near-boundary ties toward syllable-plausible letters without blocking intentional taps
-     * near a key's center (a clear center tap still wins over a prior-favored neighbor).
+     * At 0.25 with [RIGHT_SIDE_WEIGHT]=0.5: an unlikely left key flips right at the geometric
+     * edge (never loses taps inside its own keycap), and an unlikely right key only yields the
+     * edge zone while its center stays untouched.
      */
-    const val PRIOR_PENALTY_FRACTION = 0.4f
+    const val PRIOR_PENALTY_FRACTION = 0.25f
 
     fun score(touchX: Float, centerX: Float, forgiveRight: Boolean): Float {
         val dx = touchX - centerX

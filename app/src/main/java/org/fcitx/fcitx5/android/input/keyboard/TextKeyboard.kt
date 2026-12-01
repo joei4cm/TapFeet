@@ -170,11 +170,11 @@ class TextKeyboard(
         capsState = CapsState.None
         updateCapsButtonIcon()
         updateAlphabetKeys()
-        SoftTypoSession.setActive(true)
+        SoftPinyinPrefix.setActive(true)
     }
 
     override fun onDetach() {
-        SoftTypoSession.setActive(false)
+        SoftPinyinPrefix.setActive(false)
         super.onDetach()
     }
 
@@ -189,6 +189,7 @@ class TextKeyboard(
 
     override fun onInputMethodUpdate(ime: InputMethodEntry) {
         lastIme = ime
+        SoftPinyinPrefix.onImeUpdate(ime.uniqueName)
         updateSpaceBarLabel(ime)
         if (capsState != CapsState.None) {
             switchCapsState()

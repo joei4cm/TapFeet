@@ -56,7 +56,7 @@ object T9Session {
         if (!active || writing) return
         val latin = buildString {
             for (c in text) {
-                if (c.isLetter()) append(c.lowercaseChar())
+                if (c in 'a'..'z' || c in 'A'..'Z') append(c.lowercaseChar())
             }
         }
         if (latin.isEmpty()) return

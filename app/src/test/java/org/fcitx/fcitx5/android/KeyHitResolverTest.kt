@@ -82,17 +82,20 @@ class KeyHitResolverTest {
 
     @Test
     fun syllablePriorTipsNearBoundaryTowardAllowedKey() {
-        // G at 360, H at 440. Touch slightly into H (geometric prefers H).
-        // Prior marks H unlikely → soft penalty flips back to G.
+        // G at 360, H at 440 (width 80). No prior flips at ~413.3; with H unlikely (P=0.25)
+        // flip moves to ~426.7, so a boundary tap at 420 leans back to G.
         val priors = floatArrayOf(0f, 1f, 0f)
-        assertEquals(1, KeyHitResolver.pick(415f, centers, widths, forgive))
-        assertEquals(0, KeyHitResolver.pick(415f, centers, widths, forgive, priors = priors))
+        assertEquals(1, KeyHitResolver.pick(420f, centers, widths, forgive))
+        assertEquals(0, KeyHitResolver.pick(420f, centers, widths, forgive, priors = priors))
     }
 
     @Test
     fun syllablePriorDoesNotStealClearCenterTap() {
-        // Center of H stays H even when prior says H is unlikely.
+        // Center of H (440) stays H even when prior says H is unlikely.
         val priors = floatArrayOf(0f, 1f, 0f)
         assertEquals(1, KeyHitResolver.pick(440f, centers, widths, forgive, priors = priors))
+        // Tapping inside G's own keycap (< 400) stays G even when prior says G is unlikely.
+        val leftPenalized = floatArrayOf(1f, 0f, 0f)
+        assertEquals(0, KeyHitResolver.pick(395f, centers, widths, forgive, priors = leftPenalized))
     }
 }
