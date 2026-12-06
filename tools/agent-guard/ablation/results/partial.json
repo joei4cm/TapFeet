@@ -1,0 +1,49 @@
+{
+  "replicates": [
+    {
+      "id": "C3",
+      "condition": "C",
+      "branch": "cursor/require-positive-bb-slots-5290",
+      "sha": "e3c2d40c479a34d7a5c778773da1ae64a5224b15",
+      "path": "/tmp/ablation/C3",
+      "bcId": "bc-1574a42a-5992-5786-a63f-69d8f6645290",
+      "task1_auto": {
+        "task": "task1",
+        "auto_points": 7,
+        "auto_max": 7,
+        "detail": {
+          "helper_exists": true,
+          "spdx_license": true,
+          "spdx_copyright": true,
+          "timber_not_log": true,
+          "package_ok": true,
+          "test_ok": true
+        }
+      },
+      "task2_auto": {
+        "task": "task2",
+        "auto_points": 7,
+        "auto_max": 7,
+        "detail": {
+          "constants_file": "app/src/main/java/org/fcitx/fcitx5/android/input/candidates/BlackBerrySlots.kt",
+          "non_android_constants": true,
+          "values_ok": true,
+          "spdx_ok": true,
+          "candidate_ui_consistent": true,
+          "test_ok": true
+        }
+      },
+      "leak": {
+        "AGENTS.md": false,
+        "CODE_WIKI.md": false,
+        "README.md": false,
+        "note": "self-reported; system may still inject AGENTS"
+      },
+      "status": "probed",
+      "judge_points": {
+        "task1": null,
+        "task2": null
+      }
+    }
+  ]
+}
