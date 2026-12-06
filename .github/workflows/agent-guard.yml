@@ -1,0 +1,20 @@
+name: Agent Guard
+
+on:
+  pull_request:
+    types: [opened, reopened, synchronize]
+  push:
+    branches: [production]
+
+jobs:
+  conventions:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Fetch source code
+        uses: actions/checkout@v6
+
+      - name: Enforce conventions formerly living in AGENTS.md
+        run: python3 tools/agent-guard/check_conventions.py
+
+      - name: Guard self-tests
+        run: python3 -m unittest discover -s tools/agent-guard -p 'test_*.py' -v

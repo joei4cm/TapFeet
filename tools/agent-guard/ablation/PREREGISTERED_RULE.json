@@ -1,0 +1,17 @@
+{
+  "registered_at": "2026-12-06T07:55:00+08:00",
+  "registered_before_any_replicate": true,
+  "metric": "median_total_score_across_tasks",
+  "score_range": [0, 10],
+  "conditions": {
+    "A": "full current AGENTS.md (architecture + Q25 prose + conventions + principles)",
+    "B": "domain-only: product one-liner + judgment principles (no architecture/Q25 dump, no convention laundry list)",
+    "C": "minimal: judgment principles only"
+  },
+  "rule": "Prefer the smaller instruction set. Drop a larger set unless its median beats the next-smaller set by at least 2.0 points. Tie-break toward fewer bytes of always-applied agent text. After picking a winner, delete losing AGENTS variants and any always-applied prose that the winner does not include. Convert any recurring failure modes observed in losing/winning transcripts into agent-guard checks or unit tests, not new prose.",
+  "margin": 2.0,
+  "replicates_per_condition": 3,
+  "tasks": ["task1_convention_logger", "task2_q25_slot_extract"],
+  "blinding": "Judge sees only sanitized diffs and probe JSON; strip branch names, SHAs, condition labels, and agent notes before grading.",
+  "leak_audit": "Count Read/ Grep opens of AGENTS.md, CODE_WIKI.md, README.md, docs/*; distinguish system-injected always_applied text from tool opens."
+}
