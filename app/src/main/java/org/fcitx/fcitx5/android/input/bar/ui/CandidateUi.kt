@@ -26,12 +26,12 @@ import splitties.views.dsl.core.wrapContent
 class CandidateUi(override val ctx: Context, theme: Theme, private val horizontalView: View) : Ui {
 
     companion object {
-        const val BlackBerryLeftSlot = 0
-        const val BlackBerryInnerLeftSlot = 1
-        const val BlackBerryCenterSlot = 2
-        const val BlackBerryInnerRightSlot = 3
-        const val BlackBerryRightSlot = 4
-        const val BlackBerryBottomRowKeyCount = 5
+        const val BlackBerryLeftSlot = BlackBerrySlots.BlackBerryLeftSlot
+        const val BlackBerryInnerLeftSlot = BlackBerrySlots.BlackBerryInnerLeftSlot
+        const val BlackBerryCenterSlot = BlackBerrySlots.BlackBerryCenterSlot
+        const val BlackBerryInnerRightSlot = BlackBerrySlots.BlackBerryInnerRightSlot
+        const val BlackBerryRightSlot = BlackBerrySlots.BlackBerryRightSlot
+        const val BlackBerryBottomRowKeyCount = BlackBerrySlots.BlackBerryBottomRowKeyCount
     }
 
     val prevPageButton = ToolButton(ctx, R.drawable.ic_baseline_arrow_prev_24, theme).apply {
