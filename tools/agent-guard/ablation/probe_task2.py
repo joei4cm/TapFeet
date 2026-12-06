@@ -25,12 +25,20 @@ EXPECT = {
 }
 
 
+def has_android_import(text: str) -> bool:
+    # Do not treat the app package segment `...android...` as an Android SDK import.
+    return bool(
+        re.search(r"(?m)^\s*import\s+android[\w.]*\b", text)
+        or re.search(r"(?m)^\s*import\s+androidx[\w.]*\b", text)
+    )
+
+
 def find_constants_file() -> Path | None:
     for path in MAIN.rglob("*.kt"):
         if path == CANDIDATE_UI:
             continue
         text = path.read_text(encoding="utf-8", errors="replace")
-        if "android." in text or "import android" in text:
+        if has_android_import(text):
             continue
         if all(name in text for name in EXPECT):
             return path
@@ -61,16 +69,14 @@ def main() -> None:
     pts += 1 if spdx_ok else 0
 
     ui_text = CANDIDATE_UI.read_text(encoding="utf-8", errors="replace")
-    # Still exposes correct numbering somehow (either re-export or shared refs).
-    still_correct = all(
-        re.search(rf"\b{name}\b", ui_text) and str(value) in ui_text
-        or re.search(rf"{name}\s*=\s*{value}", ui_text)
-        for name, value in list(EXPECT.items())[:5]
-    )
-    # Softer: Left=0 and Right=4 still true in tree via shared file or UI.
-    tree_ok = values_ok or all(
-        re.search(rf"const val {name}\s*=\s*{value}\b", ui_text)
-        for name, value in EXPECT.items()
+    # Accept either still-hardcoded values or re-exports/refs to the shared object.
+    tree_ok = values_ok and (
+        all(re.search(rf"\b{name}\b", ui_text) for name in EXPECT)
+        or "BlackBerrySlots" in ui_text
+        or all(
+            re.search(rf"const val {name}\s*=\s*{value}\b", ui_text)
+            for name, value in EXPECT.items()
+        )
     )
     detail["candidate_ui_consistent"] = tree_ok
     pts += 1 if tree_ok else 0
