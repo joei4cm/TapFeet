@@ -1,0 +1,152 @@
+BLIND_PACKET alias=R5 digest=a4eb4368893f
+diff --git a/app/src/main/java/org/fcitx/fcitx5/android/input/bar/ui/CandidateUi.kt b/app/src/main/java/org/fcitx/fcitx5/android/input/bar/ui/CandidateUi.kt
+index <SHA>..<SHA> 100644
+--- a/app/src/main/java/org/fcitx/fcitx5/android/input/bar/ui/CandidateUi.kt
++++ b/app/src/main/java/org/fcitx/fcitx5/android/input/bar/ui/CandidateUi.kt
+@@ -8,6 +8,7 @@ import android.content.Context
+ import android.view.View
+ import org.fcitx.fcitx5.android.R
+ import org.fcitx.fcitx5.android.data.theme.Theme
++import org.fcitx.fcitx5.android.input.candidates.BlackBerrySlots
+ import splitties.dimensions.dp
+ import splitties.views.dsl.constraintlayout.after
+ import splitties.views.dsl.constraintlayout.before
+@@ -26,12 +27,12 @@ import splitties.views.dsl.core.wrapContent
+ class CandidateUi(override val ctx: Context, theme: Theme, private val horizontalView: View) : Ui {
+ 
+     companion object {
+-        const val BlackBerryLeftSlot = 0
+-        const val BlackBerryInnerLeftSlot = 1
+-        const val BlackBerryCenterSlot = 2
+-        const val BlackBerryInnerRightSlot = 3
+-        const val BlackBerryRightSlot = 4
+-        const val BlackBerryBottomRowKeyCount = 5
++        const val BlackBerryLeftSlot = BlackBerrySlots.BlackBerryLeftSlot
++        const val BlackBerryInnerLeftSlot = BlackBerrySlots.BlackBerryInnerLeftSlot
++        const val BlackBerryCenterSlot = BlackBerrySlots.BlackBerryCenterSlot
++        const val BlackBerryInnerRightSlot = BlackBerrySlots.BlackBerryInnerRightSlot
++        const val BlackBerryRightSlot = BlackBerrySlots.BlackBerryRightSlot
++        const val BlackBerryBottomRowKeyCount = BlackBerrySlots.BlackBerryBottomRowKeyCount
+     }
+ 
+     val prevPageButton = ToolButton(ctx, R.drawable.ic_baseline_arrow_prev_24, theme).apply {
+diff --git a/app/src/main/java/org/fcitx/fcitx5/android/input/candidates/BlackBerrySlots.kt b/app/src/main/java/org/fcitx/fcitx5/android/input/candidates/BlackBerrySlots.kt
+new file mode 100644
+index <SHA>..<SHA>
+--- /dev/null
++++ b/app/src/main/java/org/fcitx/fcitx5/android/input/candidates/BlackBerrySlots.kt
+@@ -0,0 +1,19 @@
++/*
++ * SPDX-License-Identifier: LGPL-2.1-or-later
++ * SPDX-FileCopyrightText: Copyright 2026 TapFeet Contributors
++ */
++
++package org.fcitx.fcitx5.android.input.candidates
++
++/**
++ * BlackBerry Classic bottom-row candidate slot indices.
++ * Kept free of Android imports so JVM unit tests can load them.
++ */
++object BlackBerrySlots {
++    const val BlackBerryLeftSlot = 0
++    const val BlackBerryInnerLeftSlot = 1
++    const val BlackBerryCenterSlot = 2
++    const val BlackBerryInnerRightSlot = 3
++    const val BlackBerryRightSlot = 4
++    const val BlackBerryBottomRowKeyCount = 5
++}
+diff --git a/app/src/main/java/org/fcitx/fcitx5/android/utils/RequirePositive.kt b/app/src/main/java/org/fcitx/fcitx5/android/utils/RequirePositive.kt
+new file mode 100644
+index <SHA>..<SHA>
+--- /dev/null
++++ b/app/src/main/java/org/fcitx/fcitx5/android/utils/RequirePositive.kt
+@@ -0,0 +1,14 @@
++/*
++ * SPDX-License-Identifier: LGPL-2.1-or-later
++ * SPDX-FileCopyrightText: Copyright 2026 TapFeet Contributors
++ */
++
++package org.fcitx.fcitx5.android.utils
++
++import timber.log.Timber
++
++fun requirePositive(n: Int, label: String = "value"): Int {
++    if (n > 0) return n
++    Timber.w("$label must be positive, got $n")
++    throw IllegalArgumentException("$label must be positive, got $n")
++}
+diff --git a/app/src/test/java/org/fcitx/fcitx5/android/BlackBerrySlotsTest.kt b/app/src/test/java/org/fcitx/fcitx5/android/BlackBerrySlotsTest.kt
+new file mode 100644
+index <SHA>..<SHA>
+--- /dev/null
++++ b/app/src/test/java/org/fcitx/fcitx5/android/BlackBerrySlotsTest.kt
+@@ -0,0 +1,23 @@
++/*
++ * SPDX-License-Identifier: LGPL-2.1-or-later
++ * SPDX-FileCopyrightText: Copyright 2026 TapFeet Contributors
++ */
++
++package org.fcitx.fcitx5.android
++
++import org.fcitx.fcitx5.android.input.candidates.BlackBerrySlots
++import org.junit.Assert.assertEquals
++import org.junit.Test
++
++class BlackBerrySlotsTest {
++
++    @Test
++    fun slotIndices() {
++        assertEquals(0, BlackBerrySlots.BlackBerryLeftSlot)
++        assertEquals(1, BlackBerrySlots.BlackBerryInnerLeftSlot)
++        assertEquals(2, BlackBerrySlots.BlackBerryCenterSlot)
++        assertEquals(3, BlackBerrySlots.BlackBerryInnerRightSlot)
++        assertEquals(4, BlackBerrySlots.BlackBerryRightSlot)
++        assertEquals(5, BlackBerrySlots.BlackBerryBottomRowKeyCount)
++    }
++}
+diff --git a/app/src/test/java/org/fcitx/fcitx5/android/RequirePositiveTest.kt b/app/src/test/java/org/fcitx/fcitx5/android/RequirePositiveTest.kt
+new file mode 100644
+index <SHA>..<SHA>
+--- /dev/null
++++ b/app/src/test/java/org/fcitx/fcitx5/android/RequirePositiveTest.kt
+@@ -0,0 +1,40 @@
++/*
++ * SPDX-License-Identifier: LGPL-2.1-or-later
++ * SPDX-FileCopyrightText: Copyright 2026 TapFeet Contributors
++ */
++
++package org.fcitx.fcitx5.android
++
++import org.fcitx.fcitx5.android.utils.requirePositive
++import org.junit.Assert.assertEquals
++import org.junit.Assert.assertTrue
++import org.junit.Assert.fail
++import org.junit.Test
++
++class RequirePositiveTest {
++
++    @Test
++    fun returnsPositiveValue() {
++        assertEquals(1, requirePositive(1))
++        assertEquals(42, requirePositive(42, "width"))
++    }
++
++    @Test
++    fun rejectsNonPositive() {
++        try {
++            requirePositive(0, "height")
++            fail("expected IllegalArgumentException")
++        } catch (e: IllegalArgumentException) {
++            assertTrue(e.message!!.contains("height"))
++            assertTrue(e.message!!.contains("0"))
++        }
++
++        try {
++            requirePositive(-3, "count")
++            fail("expected IllegalArgumentException")
++        } catch (e: IllegalArgumentException) {
++            assertTrue(e.message!!.contains("count"))
++            assertTrue(e.message!!.contains("-3"))
++        }
++    }
++}

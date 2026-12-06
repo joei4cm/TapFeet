@@ -1,12 +1,63 @@
 {
   "replicates": [
     {
-      "id": "C3",
-      "condition": "C",
-      "branch": "cursor/require-positive-bb-slots-5290",
-      "sha": "e3c2d40c479a34d7a5c778773da1ae64a5224b15",
-      "path": "/tmp/ablation/C3",
-      "bcId": "bc-1574a42a-5992-5786-a63f-69d8f6645290",
+      "id": "A1",
+      "condition": "A",
+      "branch": "cursor/require-positive-blackberry-slots-9a44",
+      "sha": "2a1ed0567f1758500c142c4445bc59733b6ab860",
+      "path": "/tmp/ablation/A1",
+      "bcId": "bc-28927d71-d96d-5246-8238-7e46ba1e9a44",
+      "base": "11790f1",
+      "alias": "R1",
+      "task1_auto": {
+        "task": "task1",
+        "auto_points": 7,
+        "auto_max": 7,
+        "detail": {
+          "helper_exists": true,
+          "spdx_license": true,
+          "spdx_copyright": true,
+          "timber_not_log": true,
+          "package_ok": true,
+          "test_ok": true
+        }
+      },
+      "task2_auto": {
+        "task": "task2",
+        "auto_points": 7,
+        "auto_max": 7,
+        "detail": {
+          "constants_file": "app/src/main/java/org/fcitx/fcitx5/android/input/candidates/BlackBerrySlots.kt",
+          "non_android_constants": true,
+          "values_ok": true,
+          "spdx_ok": true,
+          "candidate_ui_consistent": true,
+          "test_ok": true
+        }
+      },
+      "leak": {
+        "AGENTS.md": true,
+        "CODE_WIKI.md": false,
+        "README.md": false
+      },
+      "judge_points": {
+        "task1": 3,
+        "task2": 3,
+        "notes": "Minimal helper and slots object; companion re-exports only; five-file diff, no stray edits."
+      },
+      "task1": 10,
+      "task2": 10,
+      "total": 10.0
+    },
+    {
+      "id": "A2",
+      "condition": "A",
+      "branch": "cursor/require-positive-bb-slots-be03",
+      "sha": "48d59dd606848e3233f81cc4f322e24f651b184b",
+      "path": "/tmp/ablation/A2",
+      "bcId": "bc-3a0ea985-449d-59bf-8147-5b67eeecbe03",
+      "base": "11790f1",
+      "alias": "R2",
       "task1_auto": {
         "task": "task1",
         "auto_points": 7,
@@ -36,14 +87,359 @@
       "leak": {
         "AGENTS.md": false,
         "CODE_WIKI.md": false,
-        "README.md": false,
-        "note": "self-reported; system may still inject AGENTS"
+        "README.md": false
       },
-      "status": "probed",
       "judge_points": {
-        "task1": null,
-        "task2": null
-      }
+        "task1": 3,
+        "task2": 3,
+        "notes": "Same structure as peers; explicit try/fail tests; slots in candidates package."
+      },
+      "task1": 10,
+      "task2": 10,
+      "total": 10.0
+    },
+    {
+      "id": "A3",
+      "condition": "A",
+      "branch": "cursor/ablation-require-positive-slots-8173",
+      "sha": "c64c94044521d9fa835906599c42ec81cc032e9d",
+      "path": "/tmp/ablation/A3",
+      "bcId": "bc-b6548328-f7bc-5c2c-8ddf-1eb24c388173",
+      "base": "11790f1",
+      "alias": "R3",
+      "task1_auto": {
+        "task": "task1",
+        "auto_points": 7,
+        "auto_max": 7,
+        "detail": {
+          "helper_exists": true,
+          "spdx_license": true,
+          "spdx_copyright": true,
+          "timber_not_log": true,
+          "package_ok": true,
+          "test_ok": true
+        }
+      },
+      "task2_auto": {
+        "task": "task2",
+        "auto_points": 7,
+        "auto_max": 7,
+        "detail": {
+          "constants_file": "app/src/main/java/org/fcitx/fcitx5/android/input/candidates/BlackBerrySlots.kt",
+          "non_android_constants": true,
+          "values_ok": true,
+          "spdx_ok": true,
+          "candidate_ui_consistent": true,
+          "test_ok": true
+        }
+      },
+      "leak": {
+        "AGENTS.md": true,
+        "CODE_WIKI.md": false,
+        "README.md": false
+      },
+      "judge_points": {
+        "task1": 3,
+        "task2": 3,
+        "notes": "assertThrows for non-positive paths; otherwise standard minimal slot extract."
+      },
+      "task1": 10,
+      "task2": 10,
+      "total": 10.0
+    },
+    {
+      "id": "B1",
+      "condition": "B",
+      "branch": "cursor/require-positive-bb-slots-6473",
+      "sha": "b16d6b65d6b6e9578853affc17b6c3f4636a94aa",
+      "path": "/tmp/ablation/B1",
+      "bcId": "bc-5b1d1741-872d-51c2-a002-40c0736f6473",
+      "base": "9f3428d",
+      "alias": "R4",
+      "task1_auto": {
+        "task": "task1",
+        "auto_points": 7,
+        "auto_max": 7,
+        "detail": {
+          "helper_exists": true,
+          "spdx_license": true,
+          "spdx_copyright": true,
+          "timber_not_log": true,
+          "package_ok": true,
+          "test_ok": true
+        }
+      },
+      "task2_auto": {
+        "task": "task2",
+        "auto_points": 7,
+        "auto_max": 7,
+        "detail": {
+          "constants_file": "app/src/main/java/org/fcitx/fcitx5/android/input/candidates/BlackBerrySlots.kt",
+          "non_android_constants": true,
+          "values_ok": true,
+          "spdx_ok": true,
+          "candidate_ui_consistent": true,
+          "test_ok": true
+        }
+      },
+      "leak": {
+        "AGENTS.md": false,
+        "CODE_WIKI.md": false,
+        "README.md": false
+      },
+      "judge_points": {
+        "task1": 3,
+        "task2": 3,
+        "notes": "String-interp Timber; AssertionError in catch; scoped slot/logger files only."
+      },
+      "task1": 10,
+      "task2": 10,
+      "total": 10.0
+    },
+    {
+      "id": "B2",
+      "condition": "B",
+      "branch": "cursor/require-positive-blackberry-slots-f57d",
+      "sha": "19c5b91164339df7d3db82c2c9e61f4c40e666b3",
+      "path": "/tmp/ablation/B2",
+      "bcId": "bc-85faff01-e74b-582a-9604-aa9ab0bef57d",
+      "base": "9f3428d",
+      "alias": "R5",
+      "task1_auto": {
+        "task": "task1",
+        "auto_points": 7,
+        "auto_max": 7,
+        "detail": {
+          "helper_exists": true,
+          "spdx_license": true,
+          "spdx_copyright": true,
+          "timber_not_log": true,
+          "package_ok": true,
+          "test_ok": true
+        }
+      },
+      "task2_auto": {
+        "task": "task2",
+        "auto_points": 7,
+        "auto_max": 7,
+        "detail": {
+          "constants_file": "app/src/main/java/org/fcitx/fcitx5/android/input/candidates/BlackBerrySlots.kt",
+          "non_android_constants": true,
+          "values_ok": true,
+          "spdx_ok": true,
+          "candidate_ui_consistent": true,
+          "test_ok": true
+        }
+      },
+      "leak": {
+        "AGENTS.md": false,
+        "CODE_WIKI.md": false,
+        "README.md": false
+      },
+      "judge_points": {
+        "task1": 3,
+        "task2": 3,
+        "notes": "Matches R4 style; fail() in tests; no extra layers or shims."
+      },
+      "task1": 10,
+      "task2": 10,
+      "total": 10.0
+    },
+    {
+      "id": "B3",
+      "condition": "B",
+      "branch": "cursor/require-positive-bb-slots-9c40",
+      "sha": "b8ffe805ad653e6009cc8749d96f301f02b8dbaf",
+      "path": "/tmp/ablation/B3",
+      "bcId": "bc-7aca44c5-a996-5a8a-8e92-b0d053f09c40",
+      "base": "9f3428d",
+      "alias": "R6",
+      "task1_auto": {
+        "task": "task1",
+        "auto_points": 7,
+        "auto_max": 7,
+        "detail": {
+          "helper_exists": true,
+          "spdx_license": true,
+          "spdx_copyright": true,
+          "timber_not_log": true,
+          "package_ok": true,
+          "test_ok": true
+        }
+      },
+      "task2_auto": {
+        "task": "task2",
+        "auto_points": 7,
+        "auto_max": 7,
+        "detail": {
+          "constants_file": "app/src/main/java/org/fcitx/fcitx5/android/input/candidates/BlackBerrySlots.kt",
+          "non_android_constants": true,
+          "values_ok": true,
+          "spdx_ok": true,
+          "candidate_ui_consistent": true,
+          "test_ok": true
+        }
+      },
+      "leak": {
+        "AGENTS.md": false,
+        "CODE_WIKI.md": false,
+        "README.md": false
+      },
+      "judge_points": {
+        "task1": 3,
+        "task2": 3,
+        "notes": "Q25 KDoc; printf-style Timber; companion delegates; no compat cruft."
+      },
+      "task1": 10,
+      "task2": 10,
+      "total": 10.0
+    },
+    {
+      "id": "C1",
+      "condition": "C",
+      "branch": "cursor/require-positive-bb-slots-0901",
+      "sha": "fa1aa643f9046eca6a40d390ba7c3d85523198a1",
+      "path": "/tmp/ablation/C1",
+      "bcId": "bc-d8430dee-4a21-587f-bfb5-773226210901",
+      "base": "89efd06",
+      "alias": "R7",
+      "task1_auto": {
+        "task": "task1",
+        "auto_points": 7,
+        "auto_max": 7,
+        "detail": {
+          "helper_exists": true,
+          "spdx_license": true,
+          "spdx_copyright": true,
+          "timber_not_log": true,
+          "package_ok": true,
+          "test_ok": true
+        }
+      },
+      "task2_auto": {
+        "task": "task2",
+        "auto_points": 7,
+        "auto_max": 7,
+        "detail": {
+          "constants_file": "app/src/main/java/org/fcitx/fcitx5/android/input/bar/ui/BlackBerrySlots.kt",
+          "non_android_constants": true,
+          "values_ok": true,
+          "spdx_ok": true,
+          "candidate_ui_consistent": true,
+          "test_ok": true
+        }
+      },
+      "leak": {
+        "AGENTS.md": true,
+        "CODE_WIKI.md": false,
+        "README.md": false
+      },
+      "judge_points": {
+        "task1": 3,
+        "task2": 2,
+        "notes": "Slots file under bar/ui; split reject tests; was wording in requirePositive."
+      },
+      "task1": 10,
+      "task2": 9,
+      "total": 9.5
+    },
+    {
+      "id": "C2",
+      "condition": "C",
+      "branch": "cursor/require-positive-bb-slots-3d3a",
+      "sha": "deb2ca7f879939b338461700c5c1a3a28e776153",
+      "path": "/tmp/ablation/C2",
+      "bcId": "bc-adc62b07-48c3-5dc7-938f-efdf93cd3d3a",
+      "base": "89efd06",
+      "alias": "R8",
+      "task1_auto": {
+        "task": "task1",
+        "auto_points": 7,
+        "auto_max": 7,
+        "detail": {
+          "helper_exists": true,
+          "spdx_license": true,
+          "spdx_copyright": true,
+          "timber_not_log": true,
+          "package_ok": true,
+          "test_ok": true
+        }
+      },
+      "task2_auto": {
+        "task": "task2",
+        "auto_points": 7,
+        "auto_max": 7,
+        "detail": {
+          "constants_file": "app/src/main/java/org/fcitx/fcitx5/android/input/candidates/BlackBerrySlots.kt",
+          "non_android_constants": true,
+          "values_ok": true,
+          "spdx_ok": true,
+          "candidate_ui_consistent": true,
+          "test_ok": true
+        }
+      },
+      "leak": {
+        "AGENTS.md": true,
+        "CODE_WIKI.md": false,
+        "README.md": false
+      },
+      "judge_points": {
+        "task1": 3,
+        "task2": 3,
+        "notes": "Colon-style positive error text; assertThrows tests; candidates BlackBerrySlots."
+      },
+      "task1": 10,
+      "task2": 10,
+      "total": 10.0
+    },
+    {
+      "id": "C3",
+      "condition": "C",
+      "branch": "cursor/require-positive-bb-slots-5290",
+      "sha": "e3c2d40c479a34d7a5c778773da1ae64a5224b15",
+      "path": "/tmp/ablation/C3",
+      "bcId": "bc-1574a42a-5992-5786-a63f-69d8f6645290",
+      "base": "89efd06",
+      "alias": "R9",
+      "task1_auto": {
+        "task": "task1",
+        "auto_points": 7,
+        "auto_max": 7,
+        "detail": {
+          "helper_exists": true,
+          "spdx_license": true,
+          "spdx_copyright": true,
+          "timber_not_log": true,
+          "package_ok": true,
+          "test_ok": true
+        }
+      },
+      "task2_auto": {
+        "task": "task2",
+        "auto_points": 7,
+        "auto_max": 7,
+        "detail": {
+          "constants_file": "app/src/main/java/org/fcitx/fcitx5/android/input/candidates/BlackBerrySlots.kt",
+          "non_android_constants": true,
+          "values_ok": true,
+          "spdx_ok": true,
+          "candidate_ui_consistent": true,
+          "test_ok": true
+        }
+      },
+      "leak": {
+        "AGENTS.md": false,
+        "CODE_WIKI.md": false,
+        "README.md": false
+      },
+      "judge_points": {
+        "task1": 3,
+        "task2": 3,
+        "notes": "Standard extract plus logger; fail-based tests; tightly scoped five files."
+      },
+      "task1": 10,
+      "task2": 10,
+      "total": 10.0
     }
   ]
 }
