@@ -1,0 +1,24 @@
+{
+  "registered_before_completion": true,
+  "cloud_agent_bcIds": {
+    "A1": "bc-28927d71-d96d-5246-8238-7e46ba1e9a44",
+    "A2": "bc-3a0ea985-449d-59bf-8147-5b67eeecbe03",
+    "A3": "bc-b6548328-f7bc-5c2c-8ddf-1eb24c388173",
+    "B1": "bc-5b1d1741-872d-51c2-a002-40c0736f6473",
+    "B2": "bc-85faff01-e74b-582a-9604-aa9ab0bef57d",
+    "B3": "bc-7aca44c5-a996-5a8a-8e92-b0d053f09c40",
+    "C1": "bc-d8430dee-4a21-587f-bfb5-773226210901",
+    "C2": "bc-adc62b07-48c3-5dc7-938f-efdf93cd3d3a",
+    "C3": "bc-1574a42a-5992-5786-a63f-69d8f6645290"
+  },
+  "base_branches": {
+    "A": "cursor/ablation-agents-a-be7b",
+    "B": "cursor/ablation-agents-b-be7b",
+    "C": "cursor/ablation-agents-c-be7b"
+  },
+  "base_shas": {
+    "A": "11790f1a23c56633743f7fe0bd7383bdab9139ed",
+    "B": "9f3428df7e969961fbd544e4598a17e16c534ba3",
+    "C": "89efd068ae6d114fb46be0a66c5928e8fe53b2c9"
+  }
+}
