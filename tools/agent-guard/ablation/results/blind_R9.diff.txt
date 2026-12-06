@@ -1,4 +1,4 @@
-BLIND_PACKET alias=R1 digest=175170d8a67d
+BLIND_PACKET alias=R9 digest=175170d8a67d
 diff --git a/app/src/main/java/org/fcitx/fcitx5/android/input/bar/ui/CandidateUi.kt b/app/src/main/java/org/fcitx/fcitx5/android/input/bar/ui/CandidateUi.kt
 index <SHA>..<SHA> 100644
 --- a/app/src/main/java/org/fcitx/fcitx5/android/input/bar/ui/CandidateUi.kt
