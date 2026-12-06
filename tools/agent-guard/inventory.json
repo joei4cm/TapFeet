@@ -1,0 +1,328 @@
+{
+  "repo": "joei4cm/TapFeet",
+  "inventory_note": "No .cursor/rules and no repo-local skills. Only AGENTS.md is always-applied agent text.",
+  "docs": [
+    {
+      "path": "AGENTS.md",
+      "bytes": 6912,
+      "role": "always_applied_agent_root",
+      "skills": false
+    },
+    {
+      "path": "CODE_WIKI.md",
+      "bytes": 25912,
+      "role": "architecture_wiki_optional_open",
+      "skills": false,
+      "class_summary": "Almost entirely restates code; not auto-injected; candidate delete after inventory"
+    },
+    {
+      "path": "README.md",
+      "bytes": 9957,
+      "role": "human_readme_not_agent_root",
+      "skills": false
+    },
+    {
+      "path": "docs/USER_MANUAL.md",
+      "bytes": 20433,
+      "role": "end_user_manual",
+      "skills": false
+    },
+    {
+      "path": "app/src/main/assets/README.md",
+      "bytes": 164,
+      "role": "asset_readme",
+      "skills": false
+    },
+    {
+      "path": ".cursor/**",
+      "bytes": 0,
+      "role": "absent",
+      "skills": false
+    },
+    {
+      "path": "**/SKILL.md",
+      "bytes": 0,
+      "role": "absent_in_repo",
+      "skills": false
+    }
+  ],
+  "claims": [
+    {
+      "doc": "AGENTS.md",
+      "section": "Project",
+      "claim": "Stack: Kotlin/Gradle/SDK/NDK versions",
+      "class": "restate",
+      "notes": "Readable from gradle files / toolchain",
+      "enforce": null
+    },
+    {
+      "doc": "AGENTS.md",
+      "section": "Project",
+      "claim": "App ID tapfeet.ime",
+      "class": "restate",
+      "notes": "applicationId in build.gradle.kts",
+      "enforce": null
+    },
+    {
+      "doc": "AGENTS.md",
+      "section": "Project",
+      "claim": "Entry points list",
+      "class": "restate",
+      "notes": "Discoverable via AndroidManifest + package tree",
+      "enforce": null
+    },
+    {
+      "doc": "AGENTS.md",
+      "section": "Project",
+      "claim": "Modules list",
+      "class": "restate",
+      "notes": "settings.gradle.kts",
+      "enforce": null
+    },
+    {
+      "doc": "AGENTS.md",
+      "section": "Commands",
+      "claim": "gradlew assemble/test/lint commands",
+      "class": "restate",
+      "notes": "README + Gradle tasks; keep one line in README only",
+      "enforce": null
+    },
+    {
+      "doc": "AGENTS.md",
+      "section": "Commands",
+      "claim": "submodule init required",
+      "class": "restate",
+      "notes": "git + README",
+      "enforce": null
+    },
+    {
+      "doc": "AGENTS.md",
+      "section": "Architecture",
+      "claim": "Layer/module table",
+      "class": "restate",
+      "notes": "Package tree + CODE_WIKI duplicate",
+      "enforce": null
+    },
+    {
+      "doc": "AGENTS.md",
+      "section": "Architecture",
+      "claim": "Events flow C++→JNI→SharedFlow",
+      "class": "restate",
+      "notes": "Readable from Fcitx.handleFcitxEvent",
+      "enforce": null
+    },
+    {
+      "doc": "AGENTS.md",
+      "section": "Conventions",
+      "claim": "SPDX license header required",
+      "class": "enforceable",
+      "notes": "Convert to tools/agent-guard check",
+      "enforce": "check_spdx"
+    },
+    {
+      "doc": "AGENTS.md",
+      "section": "Conventions",
+      "claim": "kotlin.code.style=official",
+      "class": "enforceable",
+      "notes": "Already in gradle.properties; assert in guard",
+      "enforce": "check_kotlin_style_prop"
+    },
+    {
+      "doc": "AGENTS.md",
+      "section": "Conventions",
+      "claim": "Package org.fcitx.fcitx5.android.*",
+      "class": "enforceable",
+      "notes": "Directory/package prefix check",
+      "enforce": "check_package_prefix"
+    },
+    {
+      "doc": "AGENTS.md",
+      "section": "Conventions",
+      "claim": "Kotlin Coroutines / suspend FcitxAPI",
+      "class": "restate",
+      "notes": "Types already express this",
+      "enforce": null
+    },
+    {
+      "doc": "AGENTS.md",
+      "section": "Conventions",
+      "claim": "Use Timber not android.util.Log",
+      "class": "enforceable",
+      "notes": "Ban Log outside allowlist",
+      "enforce": "check_no_android_log"
+    },
+    {
+      "doc": "AGENTS.md",
+      "section": "Conventions",
+      "claim": "ViewBinding / Fragments / Navigation",
+      "class": "restate",
+      "notes": "Build features + existing UI code",
+      "enforce": null
+    },
+    {
+      "doc": "AGENTS.md",
+      "section": "Conventions",
+      "claim": "DI via Dependency not Hilt/Koin",
+      "class": "judgment",
+      "notes": "Architectural choice; keep one short line if kept at all",
+      "enforce": null
+    },
+    {
+      "doc": "AGENTS.md",
+      "section": "Conventions",
+      "claim": "kotlinx.serialization / Room / KSP",
+      "class": "restate",
+      "notes": "Gradle deps",
+      "enforce": null
+    },
+    {
+      "doc": "AGENTS.md",
+      "section": "Conventions",
+      "claim": "JUnit4 tests in app/src/test",
+      "class": "restate",
+      "notes": "Existing test layout",
+      "enforce": null
+    },
+    {
+      "doc": "AGENTS.md",
+      "section": "Conventions",
+      "claim": "@Keep for JNI / @CallSuper",
+      "class": "restate",
+      "notes": "Code annotations; JNI naming enforceable",
+      "enforce": "check_jni_naming_optional"
+    },
+    {
+      "doc": "AGENTS.md",
+      "section": "Conventions",
+      "claim": "JNI naming Java_org_fcitx_...",
+      "class": "enforceable",
+      "notes": "Regex on native-lib.cpp",
+      "enforce": "check_jni_prefix"
+    },
+    {
+      "doc": "AGENTS.md",
+      "section": "Q25",
+      "claim": "InputDeviceManager FloatingCandidatesMode",
+      "class": "restate",
+      "notes": "Code + enums; delete prose",
+      "enforce": null
+    },
+    {
+      "doc": "AGENTS.md",
+      "section": "Q25",
+      "claim": "Alt latch double-tap behavior",
+      "class": "restate",
+      "notes": "Implemented in HardwareKeyDispatch; delete",
+      "enforce": null
+    },
+    {
+      "doc": "AGENTS.md",
+      "section": "Q25",
+      "claim": "shortcutTargetForKeyCode SHIFT_LEFT→slot0 ...",
+      "class": "restate",
+      "notes": "STALE: real path is HardwareShortcutResolver + prefs",
+      "enforce": null
+    },
+    {
+      "doc": "AGENTS.md",
+      "section": "Q25",
+      "claim": "onEvaluateInputViewShown=true / fullscreen=false",
+      "class": "enforceable",
+      "notes": "Source assertion in agent-guard",
+      "enforce": "check_q25_ime_overrides"
+    },
+    {
+      "doc": "AGENTS.md",
+      "section": "Q25",
+      "claim": "BlackBerry slot constants 0..4",
+      "class": "enforceable",
+      "notes": "Parse CandidateUi companion",
+      "enforce": "check_q25_slots"
+    },
+    {
+      "doc": "AGENTS.md",
+      "section": "Q25",
+      "claim": "Floating candidates / inlineSuggestions",
+      "class": "restate",
+      "notes": "Code behavior",
+      "enforce": null
+    },
+    {
+      "doc": "AGENTS.md",
+      "section": "Q25",
+      "claim": "MyPreferenceFragment restore via reflection",
+      "class": "restate",
+      "notes": "Code",
+      "enforce": null
+    },
+    {
+      "doc": "AGENTS.md",
+      "section": "原则",
+      "claim": "No backward-compat / migrations / fallbacks",
+      "class": "judgment",
+      "notes": "Irreducible; keep",
+      "enforce": null
+    },
+    {
+      "doc": "AGENTS.md",
+      "section": "原则",
+      "claim": "Simplest implementation, no premature abstraction",
+      "class": "judgment",
+      "notes": "Keep",
+      "enforce": null
+    },
+    {
+      "doc": "AGENTS.md",
+      "section": "原则",
+      "claim": "Vertical slice / don't break working E2E for unfinished complexity",
+      "class": "judgment",
+      "notes": "Keep",
+      "enforce": null
+    },
+    {
+      "doc": "AGENTS.md",
+      "section": "原则",
+      "claim": "Modular separation of concerns",
+      "class": "judgment",
+      "notes": "Keep (short)",
+      "enforce": null
+    },
+    {
+      "doc": "AGENTS.md",
+      "section": "原则",
+      "claim": "Prefer maintained libraries",
+      "class": "judgment",
+      "notes": "Keep",
+      "enforce": null
+    },
+    {
+      "doc": "AGENTS.md",
+      "section": "原则",
+      "claim": "Check existing deps before adding",
+      "class": "judgment",
+      "notes": "Keep",
+      "enforce": null
+    },
+    {
+      "doc": "AGENTS.md",
+      "section": "原则",
+      "claim": "Long-lived architecture decisions",
+      "class": "judgment",
+      "notes": "Keep",
+      "enforce": null
+    },
+    {
+      "doc": "AGENTS.md",
+      "section": "原则",
+      "claim": "Study mature products / proven patterns",
+      "class": "judgment",
+      "notes": "Keep",
+      "enforce": null
+    }
+  ],
+  "counts": {
+    "restate": 18,
+    "enforceable": 7,
+    "judgment": 9
+  }
+}
