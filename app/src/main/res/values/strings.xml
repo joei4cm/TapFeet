@@ -798,4 +798,7 @@
     <string name="color_group_special_key">Special keys</string>
     <string name="color_group_popup">Candidate popup</string>
     <string name="color_group_generic">Generic active</string>
+    <string name="user_manual">User Manual</string>
+    <string name="manual_expand">Expand section</string>
+    <string name="manual_collapse">Collapse section</string>
 </resources>

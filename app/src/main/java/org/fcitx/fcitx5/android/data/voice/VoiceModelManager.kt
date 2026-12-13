@@ -161,6 +161,23 @@ object VoiceModelManager {
         return asr + vad
     }
 
+    /** 已下载模型文件总大小（字节），用于设置页展示。 */
+    fun modelSizeBytes(): Long {
+        return listOf(modelFile, tokensFile, vadFile).sumOf { if (it.exists()) it.length() else 0L }
+    }
+
+    /**
+     * 删除本地模型文件（含下载中的 .part 残留）。会取消进行中的下载；
+     * 取消后若下载协程迟到写回文件，下次 [isReady]/[ensureDownloaded] 会重新校准状态。
+     */
+    @Synchronized
+    fun deleteModel() {
+        downloadJob?.cancel()
+        downloadJob = null
+        modelDir.listFiles()?.forEach { it.deleteRecursively() }
+        mutableState.value = if (isReady()) State.Ready else State.NotDownloaded
+    }
+
     /**
      * 删除 [kind] 的本地模型（含 .part）。会取消进行中的下载并释放识别器。
      * VAD 两档共用：另一档仍就绪时保留 silero_vad.onnx。
