@@ -140,8 +140,8 @@
     <string name="english_input_mode_summary">单词联想按前缀出词；逐字上屏不组词、不替换。虚拟与物理键盘共用。</string>
     <string name="english_input_mode_word_hint">单词联想</string>
     <string name="english_input_mode_literal">逐字上屏</string>
-    <string name="english_space_label_word_hint">空格·上字面</string>
-    <string name="english_space_label_literal">空格·逐字</string>
+    <string name="english_space_label_word_hint">English · 联想</string>
+    <string name="english_space_label_literal">English · 逐字</string>
     <string name="hw_english_insert_space">选词后加空格</string>
     <string name="hw_english_insert_space_summary">点选联想词后自动空一格。</string>
     <string name="pinyin_engine">中文拼音引擎</string>
@@ -152,6 +152,13 @@
     <string name="pinyin_engine_rime_frost">白霜拼音</string>
     <string name="pinyin_engine_rime_mint">薄荷拼音</string>
     <string name="pinyin_engine_wubi">五笔</string>
+    <string name="pinyin_engine_short_fcitx">小企鹅拼音</string>
+    <string name="pinyin_engine_short_shuangpin">双拼</string>
+    <string name="pinyin_engine_short_rime">中州韵</string>
+    <string name="pinyin_engine_short_rime_ice">雾凇拼音</string>
+    <string name="pinyin_engine_short_rime_frost">白霜拼音</string>
+    <string name="pinyin_engine_short_rime_mint">薄荷拼音</string>
+    <string name="pinyin_engine_short_wubi">五笔</string>
     <string name="pinyin_engine_summary">选择打字用的中文引擎（不是 Sym+N 循环切换输入法）。小企鹅 / 双拼 / 中州韵（朙月）/ 五笔已内置；雾凇 / 白霜 / 薄荷需另下，摘要会区分「下载」与「加载」。粤语等插件到「输入法」启用。</string>
     <string name="pinyin_engine_in_use">使用中 · 已加载</string>
     <string name="pinyin_engine_tap_to_load">已内置 · 点按加载</string>

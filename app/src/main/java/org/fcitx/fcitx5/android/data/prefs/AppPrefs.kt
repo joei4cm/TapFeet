@@ -544,7 +544,7 @@ class AppPrefs(private val sharedPreferences: SharedPreferences) {
         val showTranslationComment = switch(
             R.string.show_translation_comment,
             "show_translation_comment",
-            false,
+            true,
             R.string.show_translation_comment_summary
         ) { candidateBar.showCandidateComment.getValue() }
 

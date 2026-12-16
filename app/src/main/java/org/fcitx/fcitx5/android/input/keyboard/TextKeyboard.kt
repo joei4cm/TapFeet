@@ -107,11 +107,18 @@ class TextKeyboard(
             lastIme?.let { updateSpaceBarLabel(it) }
         }
 
+    @Keep
+    private val onPinyinEngineChange =
+        ManagedPreference.OnChangeListener<PinyinEngineKind> { _, _ ->
+            lastIme?.let { updateSpaceBarLabel(it) }
+        }
+
     init {
         updateLangSwitchKey(showLangSwitchKey.getValue())
         showLangSwitchKey.registerOnChangeListener(showLangSwitchKeyListener)
-        AppPrefs.getInstance().hardwareKeyboard.englishInputMode
-            .registerOnChangeListener(onEnglishInputModeChange)
+        val hw = AppPrefs.getInstance().hardwareKeyboard
+        hw.englishInputMode.registerOnChangeListener(onEnglishInputModeChange)
+        hw.pinyinEngine.registerOnChangeListener(onPinyinEngineChange)
     }
 
     private val textKeys: List<TextKeyView> by lazy {

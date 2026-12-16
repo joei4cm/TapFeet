@@ -48,6 +48,25 @@ class KeyHitResolverTest {
     }
 
     @Test
+    fun touchIsNudgedUpByFractionOfKeyHeight() {
+        assertEquals(94f, KeyHitResolver.compensateY(100f, 100f), 0.001f)
+    }
+
+    @Test
+    fun lowThumbTapNearRowBoundaryStaysOnUpperRow() {
+        // Rows centered at y=50 (G) and y=150 (B), height 100. A tap at y=102 is nearer B
+        // geometrically; after the -6 compensation it belongs to G.
+        val cx = floatArrayOf(440f, 440f)
+        val cy = floatArrayOf(50f, 150f)
+        val w = floatArrayOf(80f, 80f)
+        val f = booleanArrayOf(true, true)
+        val raw = 102f
+        assertEquals(1, KeyHitResolver.pick2D(440f, raw, cx, cy, w, f))
+        val fixed = KeyHitResolver.compensateY(raw, 100f)
+        assertEquals(0, KeyHitResolver.pick2D(440f, fixed, cx, cy, w, f))
+    }
+
+    @Test
     fun rowStaysPutUntilWellIntoNextRow() {
         val height = 400
         val rows = 4

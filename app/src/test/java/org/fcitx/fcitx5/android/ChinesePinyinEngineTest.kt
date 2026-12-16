@@ -73,4 +73,37 @@ class ChinesePinyinEngineTest {
         assertNull(ChinesePinyinEngine.shouldActivate("rime", "rime"))
         assertEquals("wbx", ChinesePinyinEngine.shouldActivate("keyboard-us", "wbx", force = true))
     }
+
+    @Test
+    fun langSwitchCycleSkipsUnselectedChineseEngines() {
+        assertEquals(
+            listOf("rime", "keyboard-us"),
+            ChinesePinyinEngine.langSwitchCycle(listOf("pinyin", "rime", "shuangpin", "keyboard-us"), "rime"),
+        )
+    }
+
+    @Test
+    fun langSwitchCycleKeepsThirdPartyImes() {
+        assertEquals(
+            listOf("pinyin", "keyboard-us", "anthy"),
+            ChinesePinyinEngine.langSwitchCycle(listOf("pinyin", "rime", "keyboard-us", "anthy"), "pinyin"),
+        )
+    }
+
+    @Test
+    fun nextInCycleWrapsAndRecoversFromOutsider() {
+        val cycle = listOf("pinyin", "keyboard-us")
+        assertEquals("keyboard-us", ChinesePinyinEngine.nextInCycle(cycle, "pinyin"))
+        assertEquals("pinyin", ChinesePinyinEngine.nextInCycle(cycle, "keyboard-us"))
+        assertEquals("pinyin", ChinesePinyinEngine.nextInCycle(cycle, "shuangpin"))
+        assertNull(ChinesePinyinEngine.nextInCycle(emptyList(), "pinyin"))
+    }
+
+    @Test
+    fun spaceBarEngineFollowsSelectionForRimeFamily() {
+        assertEquals(PinyinEngineKind.RimeIce, PinyinEngineKind.forIme("rime", PinyinEngineKind.RimeIce))
+        assertEquals(PinyinEngineKind.Rime, PinyinEngineKind.forIme("rime", PinyinEngineKind.Fcitx))
+        assertEquals(PinyinEngineKind.Shuangpin, PinyinEngineKind.forIme("shuangpin", PinyinEngineKind.Rime))
+        assertNull(PinyinEngineKind.forIme("keyboard-us", PinyinEngineKind.Fcitx))
+    }
 }

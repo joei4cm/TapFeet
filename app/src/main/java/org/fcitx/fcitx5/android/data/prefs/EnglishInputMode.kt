@@ -7,6 +7,7 @@ package org.fcitx.fcitx5.android.data.prefs
 import android.content.Context
 import org.fcitx.fcitx5.android.R
 import org.fcitx.fcitx5.android.core.InputMethodEntry
+import org.fcitx.fcitx5.android.input.keyboard.PinyinEngineKind
 
 /**
  * 英文输入法的上屏方式。虚拟键盘与物理键盘共用。
@@ -24,12 +25,14 @@ enum class EnglishInputMode(
     companion object {
         const val ENGLISH_IME = "keyboard-us"
 
-        /** 空格键上的短标签：英文态带上屏方式，其他 IME 仍用引擎显示名。 */
+        /** 空格键上的短标签：英文态带上屏方式；中文态是选定的拼音引擎；其他 IME 用引擎显示名。 */
         fun spaceBarLabel(context: Context, ime: InputMethodEntry): String {
-            if (ime.uniqueName != ENGLISH_IME) return ime.displayName
-            return context.getString(
-                AppPrefs.getInstance().hardwareKeyboard.englishInputMode.getValue().spaceLabelRes
-            )
+            val hw = AppPrefs.getInstance().hardwareKeyboard
+            if (ime.uniqueName == ENGLISH_IME) {
+                return context.getString(hw.englishInputMode.getValue().spaceLabelRes)
+            }
+            val kind = PinyinEngineKind.forIme(ime.uniqueName, hw.pinyinEngine.getValue())
+            return if (kind != null) context.getString(kind.shortRes) else ime.displayName
         }
 
         fun isEnglishIme(uniqueName: String): Boolean = uniqueName == ENGLISH_IME

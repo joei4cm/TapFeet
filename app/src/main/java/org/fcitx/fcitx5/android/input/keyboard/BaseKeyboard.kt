@@ -395,7 +395,10 @@ abstract class BaseKeyboard(
      */
     private fun findTargetChild(x: Float, y: Float): View? {
         if (keyRows.isEmpty() || bounds.height() <= 0) return null
-        val rawRow = KeyHitResolver.rowIndex(y, bounds.height(), keyRows.size, null)
+        val rowHeight = bounds.height().toFloat() / keyRows.size
+        val rawRow = KeyHitResolver.rowIndex(
+            KeyHitResolver.compensateY(y, rowHeight), bounds.height(), keyRows.size, null
+        )
         val keys = ArrayList<KeyView>(32)
         val letterish = ArrayList<Boolean>(32)
         for ((rowIndex, row) in keyRows.withIndex()) {
@@ -414,7 +417,7 @@ abstract class BaseKeyboard(
         }
         if (keys.isEmpty()) return null
         val touchX = x + bounds.left
-        val touchY = y + bounds.top
+        val touchY = KeyHitResolver.compensateY(y + bounds.top, rowHeight)
         val centersX = FloatArray(keys.size) { keys[it].bounds.exactCenterX() }
         val centersY = FloatArray(keys.size) { keys[it].bounds.exactCenterY() }
         val widths = FloatArray(keys.size) { keys[it].bounds.width().toFloat() }

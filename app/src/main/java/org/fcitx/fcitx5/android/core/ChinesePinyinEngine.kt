@@ -32,6 +32,19 @@ object ChinesePinyinEngine {
         return enabled.toMutableList().also { it.add(lastChinese + 1, uniqueName) }
     }
 
+    /**
+     * 地球键轮换：非拼音输入法（英文等）+ 设置里选定的那一个中文引擎。
+     * 其余已启用的内置中文引擎只是「加过」，不进轮换，否则会绕进没选的引擎（无联想）。
+     */
+    fun langSwitchCycle(enabled: List<String>, selected: String): List<String> =
+        enabled.filter { it !in bundledNames || it == selected }
+
+    /** [current] 不在轮换里时回到轮换首项。 */
+    fun nextInCycle(cycle: List<String>, current: String): String? {
+        if (cycle.isEmpty()) return null
+        return cycle[(cycle.indexOf(current) + 1) % cycle.size]
+    }
+
     fun shouldActivate(current: String, uniqueName: String, force: Boolean = false): String? {
         if (current == uniqueName) return null
         if (force || current in bundledNames) return uniqueName
