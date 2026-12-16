@@ -323,7 +323,7 @@ class AltTextKeyView(ctx: Context, theme: Theme, def: KeyDef.Appearance.AltText)
         appearanceView.apply {
             add(altText, lParams(0, 0))
         }
-        applyLayout(resources.configuration.orientation)
+        applyLayout()
     }
 
     private fun applyTopRightAltTextPosition() {
@@ -359,41 +359,6 @@ class AltTextKeyView(ctx: Context, theme: Theme, def: KeyDef.Appearance.AltText)
         }
     }
 
-    private fun applyBottomAltTextPosition() {
-        // Vertical chain: letter band heavier than hint band; both Proportional-fit.
-        mainText.updateLayoutParams<ConstraintLayout.LayoutParams> {
-            width = 0
-            height = 0
-            topToTop = parentId
-            bottomToTop = altText.existingOrNewId
-            leftToLeft = parentId
-            rightToRight = parentId
-            bottomToBottom = unset
-            verticalChainStyle = ConstraintLayout.LayoutParams.CHAIN_SPREAD
-            verticalWeight = 1.7f
-            topMargin = vMargin
-            bottomMargin = 0
-            leftMargin = hMargin
-            rightMargin = hMargin
-        }
-        altText.visibility = View.VISIBLE
-        altText.gravity = Gravity.CENTER
-        altText.updateLayoutParams<ConstraintLayout.LayoutParams> {
-            width = 0
-            height = 0
-            topToTop = unset
-            topToBottom = mainText.existingOrNewId
-            bottomToBottom = parentId
-            leftToLeft = parentId
-            rightToRight = parentId
-            verticalWeight = 1f
-            topMargin = 0
-            bottomMargin = vMargin + dp(2)
-            leftMargin = hMargin
-            rightMargin = hMargin
-        }
-    }
-
     private fun applyNoAltTextPosition() {
         mainText.updateLayoutParams<ConstraintLayout.LayoutParams> {
             width = 0
@@ -412,22 +377,11 @@ class AltTextKeyView(ctx: Context, theme: Theme, def: KeyDef.Appearance.AltText)
         altText.visibility = View.GONE
     }
 
-    private fun applyLayout(orientation: Int) {
+    private fun applyLayout() {
         when (ThemeManager.prefs.punctuationPosition.getValue()) {
-            PunctuationPosition.Bottom -> when (orientation) {
-                Configuration.ORIENTATION_LANDSCAPE -> applyTopRightAltTextPosition()
-                else -> applyBottomAltTextPosition()
-            }
             PunctuationPosition.TopRight -> applyTopRightAltTextPosition()
             PunctuationPosition.None -> applyNoAltTextPosition()
         }
-    }
-
-    override fun onConfigurationChanged(newConfig: Configuration) {
-        if (ThemeManager.prefs.punctuationPosition.getValue() == PunctuationPosition.TopRight) {
-            return
-        }
-        applyLayout(newConfig.orientation)
     }
 }
 
