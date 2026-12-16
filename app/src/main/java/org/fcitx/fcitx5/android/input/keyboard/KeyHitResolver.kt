@@ -37,6 +37,16 @@ object KeyHitResolver {
     /** Don't flip to a neighbor until it wins by this fraction of the current key width. */
     const val SWITCH_MARGIN_FRACTION = 0.12f
 
+    /**
+     * Thumb taps land below the keycap center (the pad, not the tip, touches the glass), so
+     * every touch is nudged up by this fraction of the key height before scoring — the same
+     * idea as AOSP LatinIME / Gboard touch-position correction. Without it the lower neighbor
+     * (e.g. B instead of G/H) is hit more often than the upper one.
+     */
+    const val TOUCH_Y_BIAS_FRACTION = 0.06f
+
+    fun compensateY(touchY: Float, keyHeight: Float): Float = touchY - keyHeight * TOUCH_Y_BIAS_FRACTION
+
     /** How far into the next row (fraction of row height) before a slide leaves the current row. */
     const val ROW_SWITCH_FRACTION = 0.25f
 

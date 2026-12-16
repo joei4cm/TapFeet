@@ -11,6 +11,7 @@ import androidx.lifecycle.lifecycleScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import org.fcitx.fcitx5.android.core.ChinesePinyinEngine
 import org.fcitx.fcitx5.android.core.FcitxAPI
 import org.fcitx.fcitx5.android.core.FcitxKeyMapping
 import org.fcitx.fcitx5.android.daemon.launchOnReady
@@ -213,12 +214,20 @@ class CommonKeyActionListener :
                     when (langSwitchKeyBehavior) {
                         LangSwitchBehavior.Enumerate -> {
                             service.postFcitxJob {
-                                if (enabledIme().size < 2) {
+                                val selected = AppPrefs.getInstance().hardwareKeyboard
+                                    .pinyinEngine.getValue().uniqueName
+                                val cycle = ChinesePinyinEngine.langSwitchCycle(
+                                    enabledIme().map { it.uniqueName }, selected
+                                )
+                                val next = ChinesePinyinEngine.nextInCycle(
+                                    cycle, currentIme().uniqueName
+                                )
+                                if (cycle.size < 2 || next == null) {
                                     service.lifecycleScope.launch {
                                         service.showDialog(AddMoreInputMethodsPrompt.build(context))
                                     }
                                 } else {
-                                    enumerateIme()
+                                    activateIme(next)
                                 }
                             }
                         }
