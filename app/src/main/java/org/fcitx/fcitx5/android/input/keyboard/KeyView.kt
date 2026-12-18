@@ -326,7 +326,8 @@ class AltTextKeyView(ctx: Context, theme: Theme, def: KeyDef.Appearance.AltText)
         applyLayout()
     }
 
-    private fun applyTopRightAltTextPosition() {
+    /** Gboard-style: letter centered, secondary digit/symbol in the top-left corner. */
+    private fun applyTopLeftAltTextPosition() {
         mainText.updateLayoutParams<ConstraintLayout.LayoutParams> {
             width = 0
             height = 0
@@ -342,20 +343,60 @@ class AltTextKeyView(ctx: Context, theme: Theme, def: KeyDef.Appearance.AltText)
             rightMargin = hMargin
         }
         altText.visibility = View.VISIBLE
-        altText.gravity = Gravity.TOP or Gravity.END
+        altText.gravity = Gravity.TOP or Gravity.START
         altText.updateLayoutParams<ConstraintLayout.LayoutParams> {
             width = wrapContent
             height = wrapContent
             topToTop = parentId
             bottomToBottom = unset
             topToBottom = unset
-            leftToLeft = unset
-            rightToRight = parentId
+            leftToLeft = parentId
+            rightToRight = unset
             verticalWeight = 0f
             topMargin = vMargin
             bottomMargin = 0
-            rightMargin = hMargin + dp(4)
-            leftMargin = 0
+            leftMargin = hMargin + dp(3)
+            rightMargin = 0
+        }
+    }
+
+    /**
+     * Function keys with a multi-char label (?123) + hint (9键): hint centered above the
+     * main label, not a cramped corner badge.
+     */
+    private fun applyStackedAltTextPosition() {
+        mainText.updateLayoutParams<ConstraintLayout.LayoutParams> {
+            width = 0
+            height = 0
+            topToBottom = altText.existingOrNewId
+            bottomToBottom = parentId
+            leftToLeft = parentId
+            rightToRight = parentId
+            topToTop = unset
+            bottomToTop = unset
+            verticalWeight = 0f
+            topMargin = 0
+            bottomMargin = vMargin + dp(2)
+            leftMargin = hMargin
+            rightMargin = hMargin
+        }
+        altText.visibility = View.VISIBLE
+        altText.gravity = Gravity.CENTER
+        altText.setTextSize(TypedValue.COMPLEX_UNIT_DIP, 10f)
+        altText.updateLayoutParams<ConstraintLayout.LayoutParams> {
+            width = 0
+            height = wrapContent
+            topToTop = parentId
+            bottomToTop = mainText.existingOrNewId
+            bottomToBottom = unset
+            topToBottom = unset
+            leftToLeft = parentId
+            rightToRight = parentId
+            verticalWeight = 0f
+            topMargin = vMargin + dp(2)
+            bottomMargin = 0
+            leftMargin = hMargin
+            rightMargin = hMargin
         }
     }
 
@@ -379,7 +420,11 @@ class AltTextKeyView(ctx: Context, theme: Theme, def: KeyDef.Appearance.AltText)
 
     private fun applyLayout() {
         when (ThemeManager.prefs.punctuationPosition.getValue()) {
-            PunctuationPosition.TopRight -> applyTopRightAltTextPosition()
+            PunctuationPosition.TopLeft -> {
+                // Single-letter keys: corner badge. Multi-char (?123): stacked hint.
+                if (textAppearance.displayText.length == 1) applyTopLeftAltTextPosition()
+                else applyStackedAltTextPosition()
+            }
             PunctuationPosition.None -> applyNoAltTextPosition()
         }
     }

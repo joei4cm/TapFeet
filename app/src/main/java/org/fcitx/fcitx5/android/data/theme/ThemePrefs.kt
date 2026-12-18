@@ -76,13 +76,13 @@ class ThemePrefs(sharedPreferences: SharedPreferences) :
 
     enum class PunctuationPosition(override val stringRes: Int) : ManagedPreferenceEnum {
         None(R.string.punctuation_pos_none),
-        TopRight(R.string.punctuation_pos_top_right);
+        TopLeft(R.string.punctuation_pos_top_left);
     }
 
     val punctuationPosition = enumList(
         R.string.punctuation_position,
         "punctuation_position",
-        PunctuationPosition.TopRight
+        PunctuationPosition.TopLeft
     )
 
     enum class NavbarBackground(override val stringRes: Int) : ManagedPreferenceEnum {
