@@ -43,21 +43,41 @@ object KeyHitResolver {
      * idea as AOSP LatinIME / Gboard touch-position correction. Without it the lower neighbor
      * (e.g. B instead of G/H) is hit more often than the upper one.
      */
-    // AOSP LatinIME touch correction is often ~0.10–0.15 of key height for thumbs.
+    /**
+     * Default vertical touch correction (fraction of key height). Thumbs land below the
+     * keycap center; AOSP LatinIME is often ~0.10–0.15. Prefer [touchYBiasFraction] per row.
+     */
     const val TOUCH_Y_BIAS_FRACTION = 0.12f
 
-    fun compensateY(touchY: Float, keyHeight: Float): Float = touchY - keyHeight * TOUCH_Y_BIAS_FRACTION
+    fun compensateY(
+        touchY: Float,
+        keyHeight: Float,
+        biasFraction: Float = TOUCH_Y_BIAS_FRACTION,
+    ): Float = touchY - keyHeight * biasFraction
+
+    /**
+     * Stronger upward bias on home / ZXCV rows where thumbs sag most; milder on the top
+     * letter row so QWERTY doesn't steal from ASDF.
+     */
+    fun touchYBiasFraction(rowIndex: Int, rowCount: Int): Float {
+        if (rowCount <= 0) return TOUCH_Y_BIAS_FRACTION
+        return when (rowIndex.coerceIn(0, rowCount - 1)) {
+            0 -> 0.08f
+            1 -> 0.11f
+            2 -> 0.15f
+            else -> 0.10f
+        }
+    }
 
     /** How far into the next row (fraction of row height) before a slide leaves the current row. */
     const val ROW_SWITCH_FRACTION = 0.25f
 
     /**
      * Extra distance (fraction of key width) added when a soft prior marks a key unlikely.
-     * At 0.25 with [RIGHT_SIDE_WEIGHT]=0.5: an unlikely left key flips right at the geometric
-     * edge (never loses taps inside its own keycap), and an unlikely right key only yields the
-     * edge zone while its center stays untouched.
+     * At 0.30 with [RIGHT_SIDE_WEIGHT]=0.5: continuous pinyin near-boundary misses lean harder
+     * toward syllable-legal letters without flipping clear center taps.
      */
-    const val PRIOR_PENALTY_FRACTION = 0.25f
+    const val PRIOR_PENALTY_FRACTION = 0.30f
 
     fun score(touchX: Float, centerX: Float, forgiveRight: Boolean): Float {
         val dx = touchX - centerX
