@@ -43,7 +43,8 @@ object KeyHitResolver {
      * idea as AOSP LatinIME / Gboard touch-position correction. Without it the lower neighbor
      * (e.g. B instead of G/H) is hit more often than the upper one.
      */
-    const val TOUCH_Y_BIAS_FRACTION = 0.06f
+    // AOSP LatinIME touch correction is often ~0.10–0.15 of key height for thumbs.
+    const val TOUCH_Y_BIAS_FRACTION = 0.12f
 
     fun compensateY(touchY: Float, keyHeight: Float): Float = touchY - keyHeight * TOUCH_Y_BIAS_FRACTION
 

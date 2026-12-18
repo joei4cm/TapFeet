@@ -31,6 +31,7 @@ import org.fcitx.fcitx5.android.daemon.FcitxConnection
 import org.fcitx.fcitx5.android.daemon.launchOnReady
 import org.fcitx.fcitx5.android.data.InputFeedbacks.InputFeedbackMode
 import org.fcitx.fcitx5.android.data.prefs.AppPrefs
+import org.fcitx.fcitx5.android.data.prefs.EnglishInputMode
 import org.fcitx.fcitx5.android.data.prefs.HardwareChord
 import org.fcitx.fcitx5.android.data.prefs.ManagedPreferenceProvider
 import org.fcitx.fcitx5.android.data.theme.Theme
@@ -1024,7 +1025,14 @@ class InputView(
         // Plain candidate1 (no combo modifier): selects the first-pick candidate.
         // Position comes from [HardwareShortcutResolver.firstPickPosition] so 巨硬 / 线性
         // 与组合键路径共用同一套，避免两处各算一次漂移。
+        // 英文 WordHint：空格上屏已打字母，不把空格当候选1。
         if (HardwareShortcutResolver.matchesCandidate1Plain(event)) {
+            val ime = fcitx.runImmediately { inputMethodEntryCached.uniqueName }
+            if (event.keyCode == KeyEvent.KEYCODE_SPACE &&
+                EnglishInputMode.spaceCommitsTypedLetters(ime)
+            ) {
+                return false
+            }
             return selectCandidateAtVisiblePosition(
                 HardwareShortcutResolver.firstPickPosition(count)
             )

@@ -36,5 +36,13 @@ enum class EnglishInputMode(
         }
 
         fun isEnglishIme(uniqueName: String): Boolean = uniqueName == ENGLISH_IME
+
+        /**
+         * WordHint 下空格应上屏已打字母并插入空格，而不是选中联想词。
+         * 点候选才换成提示词。
+         */
+        fun spaceCommitsTypedLetters(uniqueName: String): Boolean =
+            isEnglishIme(uniqueName) &&
+                AppPrefs.getInstance().hardwareKeyboard.englishInputMode.getValue() == WordHint
     }
 }
