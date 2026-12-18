@@ -33,6 +33,14 @@ set(CMAKE_INSTALL_LIBDATADIR "/usr/lib")
 # hook add_custom_command before configuring fcitx5
 include("${CMAKE_CURRENT_SOURCE_DIR}/cmake/HookAddCustomCommand.cmake")
 
+# TapFeet overlay: rank English spell hints by .fscd frequency so short prefixes
+# (e.g. "u") surface up/us/use/under instead of obscure stubs (ud/ug/uh…).
+set(_tapfeet_spell_overlay "${CMAKE_CURRENT_SOURCE_DIR}/overlays/spell-custom-dict.cpp")
+set(_tapfeet_spell_dest "${CMAKE_CURRENT_SOURCE_DIR}/fcitx5/src/modules/spell/spell-custom-dict.cpp")
+if(EXISTS "${_tapfeet_spell_overlay}" AND EXISTS "${_tapfeet_spell_dest}")
+    configure_file("${_tapfeet_spell_overlay}" "${_tapfeet_spell_dest}" COPYONLY)
+endif()
+
 option(ENABLE_TEST "" OFF)
 option(ENABLE_COVERAGE "" OFF)
 option(ENABLE_ENCHANT "" OFF)

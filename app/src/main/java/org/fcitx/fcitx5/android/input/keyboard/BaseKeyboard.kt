@@ -396,8 +396,19 @@ abstract class BaseKeyboard(
     private fun findTargetChild(x: Float, y: Float): View? {
         if (keyRows.isEmpty() || bounds.height() <= 0) return null
         val rowHeight = bounds.height().toFloat() / keyRows.size
+        // Probe row with a mid bias, then rescore with that row's thumb sag.
+        val probeRow = KeyHitResolver.rowIndex(
+            KeyHitResolver.compensateY(y, rowHeight, 0.10f),
+            bounds.height(),
+            keyRows.size,
+            null,
+        )
+        val yBias = KeyHitResolver.touchYBiasFraction(probeRow, keyRows.size)
         val rawRow = KeyHitResolver.rowIndex(
-            KeyHitResolver.compensateY(y, rowHeight), bounds.height(), keyRows.size, null
+            KeyHitResolver.compensateY(y, rowHeight, yBias),
+            bounds.height(),
+            keyRows.size,
+            null,
         )
         val keys = ArrayList<KeyView>(32)
         val letterish = ArrayList<Boolean>(32)
@@ -417,7 +428,7 @@ abstract class BaseKeyboard(
         }
         if (keys.isEmpty()) return null
         val touchX = x + bounds.left
-        val touchY = KeyHitResolver.compensateY(y + bounds.top, rowHeight)
+        val touchY = KeyHitResolver.compensateY(y + bounds.top, rowHeight, yBias)
         val centersX = FloatArray(keys.size) { keys[it].bounds.exactCenterX() }
         val centersY = FloatArray(keys.size) { keys[it].bounds.exactCenterY() }
         val widths = FloatArray(keys.size) { keys[it].bounds.width().toFloat() }

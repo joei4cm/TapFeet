@@ -326,8 +326,14 @@ class AltTextKeyView(ctx: Context, theme: Theme, def: KeyDef.Appearance.AltText)
         applyLayout()
     }
 
-    /** Gboard-style: letter centered, secondary digit/symbol in the top-left corner. */
+    /**
+     * Gboard-style: letter centered, secondary digit/symbol in the top-left of the
+     * *rounded key face*. [hMargin]/[vMargin] alone land on the square inset corner,
+     * which sits outside the rounded fill — badges look glued to the corner and clipped.
+     * Extra inset tracks [radius] so the glyph stays inside the visible button.
+     */
     private fun applyTopLeftAltTextPosition() {
+        val cornerPad = maxOf(dp(5), (radius * 0.42f).roundToInt())
         mainText.updateLayoutParams<ConstraintLayout.LayoutParams> {
             width = 0
             height = 0
@@ -353,9 +359,9 @@ class AltTextKeyView(ctx: Context, theme: Theme, def: KeyDef.Appearance.AltText)
             leftToLeft = parentId
             rightToRight = unset
             verticalWeight = 0f
-            topMargin = vMargin
+            topMargin = vMargin + cornerPad
             bottomMargin = 0
-            leftMargin = hMargin + dp(3)
+            leftMargin = hMargin + cornerPad
             rightMargin = 0
         }
     }

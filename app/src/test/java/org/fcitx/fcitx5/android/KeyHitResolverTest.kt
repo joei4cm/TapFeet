@@ -50,6 +50,15 @@ class KeyHitResolverTest {
     @Test
     fun touchIsNudgedUpByFractionOfKeyHeight() {
         assertEquals(88f, KeyHitResolver.compensateY(100f, 100f), 0.001f)
+        assertEquals(85f, KeyHitResolver.compensateY(100f, 100f, 0.15f), 0.001f)
+    }
+
+    @Test
+    fun lowerLetterRowsGetStrongerYBias() {
+        assertEquals(0.08f, KeyHitResolver.touchYBiasFraction(0, 4), 0.001f)
+        assertEquals(0.11f, KeyHitResolver.touchYBiasFraction(1, 4), 0.001f)
+        assertEquals(0.15f, KeyHitResolver.touchYBiasFraction(2, 4), 0.001f)
+        assertEquals(0.10f, KeyHitResolver.touchYBiasFraction(3, 4), 0.001f)
     }
 
     @Test
@@ -101,8 +110,8 @@ class KeyHitResolverTest {
 
     @Test
     fun syllablePriorTipsNearBoundaryTowardAllowedKey() {
-        // G at 360, H at 440 (width 80). No prior flips at ~413.3; with H unlikely (P=0.25)
-        // flip moves to ~426.7, so a boundary tap at 420 leans back to G.
+        // G at 360, H at 440 (width 80). No prior flips at ~413.3; with H unlikely (P=0.30)
+        // a boundary tap at 420 leans back to G.
         val priors = floatArrayOf(0f, 1f, 0f)
         assertEquals(1, KeyHitResolver.pick(420f, centers, widths, forgive))
         assertEquals(0, KeyHitResolver.pick(420f, centers, widths, forgive, priors = priors))
