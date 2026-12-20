@@ -63,7 +63,7 @@ class CandidateUi(override val ctx: Context, theme: Theme, private val horizonta
     val chipStrip = ChipStripUi(ctx, theme)
 
     private val candidateRow = ctx.constraintLayout {
-        val btn = dp(CandidateItemUi.ROW_HEIGHT_DP)
+        val btn = dp(candidateRowHeightDp)
         add(prevPageButton, lParams(btn) {
             centerVertically()
             startOfParent()

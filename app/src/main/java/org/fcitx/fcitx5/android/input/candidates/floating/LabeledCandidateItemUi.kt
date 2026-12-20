@@ -20,6 +20,7 @@ import org.fcitx.fcitx5.android.data.prefs.AppPrefs
 import org.fcitx.fcitx5.android.data.theme.CandidateFont
 import org.fcitx.fcitx5.android.data.theme.Theme
 import org.fcitx.fcitx5.android.input.candidates.displayComment
+import splitties.dimensions.dp
 import splitties.views.backgroundColor
 import splitties.views.dsl.core.Ui
 import splitties.views.dsl.core.add
@@ -54,6 +55,9 @@ class LabeledCandidateItemUi(
         setTextColor(theme.candidateCommentColor)
         visibility = View.GONE
         backgroundColor = Color.TRANSPARENT
+        maxWidth = ctx.dp(org.fcitx.fcitx5.android.input.candidates.CandidateItemUi.COMMENT_MAX_WIDTH_DP)
+        ellipsize = android.text.TextUtils.TruncateAt.END
+        isSingleLine = true
     }
 
     override val root = view(::LinearLayout) {

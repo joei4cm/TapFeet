@@ -27,6 +27,8 @@ class ChipStripUi(override val ctx: Context, private val theme: Theme) : Ui {
     override val root = HorizontalScrollView(ctx).apply {
         isHorizontalScrollBarEnabled = false
         visibility = View.GONE
+        // 翻译芯片行给足高度，避免 13sp + 内边距被裁成半行。
+        minimumHeight = ctx.dp(36)
         addView(
             row,
             android.view.ViewGroup.LayoutParams(
