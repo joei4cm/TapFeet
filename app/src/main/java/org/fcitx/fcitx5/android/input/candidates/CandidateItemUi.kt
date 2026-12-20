@@ -46,7 +46,10 @@ class CandidateItemUi(override val ctx: Context, val theme: Theme) : Ui {
          * 开启「显示注释/翻译」时的行高（dp）。
          * 20sp 汉字 + ~10sp 注释 + 字体内边距，40dp 会把翻译底边裁掉。
          */
-        const val ROW_HEIGHT_WITH_COMMENT_DP = 56
+        const val ROW_HEIGHT_WITH_COMMENT_DP = 64
+
+        /** 注释最长宽度。再长就省略，避免短汉字被「拼音 · 英 · 日」撑宽，一行只剩一个。 */
+        const val COMMENT_MAX_WIDTH_DP = 72
 
         fun rowHeightDp(showComment: Boolean): Int =
             if (showComment) ROW_HEIGHT_WITH_COMMENT_DP else ROW_HEIGHT_DP
@@ -79,6 +82,8 @@ class CandidateItemUi(override val ctx: Context, val theme: Theme) : Ui {
         // Keep font padding so Latin gloss descenders (g/y/p) are not clipped.
         includeFontPadding = true
         gravity = gravityCenter
+        maxWidth = dp(COMMENT_MAX_WIDTH_DP)
+        ellipsize = android.text.TextUtils.TruncateAt.END
         setTextColor(theme.candidateCommentColor)
         visibility = View.GONE
     }

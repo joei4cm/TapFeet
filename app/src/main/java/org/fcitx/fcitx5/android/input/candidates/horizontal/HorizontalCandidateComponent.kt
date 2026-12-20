@@ -250,6 +250,10 @@ class HorizontalCandidateComponent :
     private var remoteHasPrev = false
     private var remoteHasNext = false
     private var localPageStart = 0
+    /** 本页消耗到的引擎下标（含藏起的英文）。下一页从这里开始。 */
+    private var localPageEnd = 0
+    /** 往回翻页用的起点栈；变长页不能再靠「减去固定页宽」。 */
+    private val pageStartHistory = ArrayList<Int>()
     private var localPageSize = Int.MAX_VALUE
     /**
      * Direction of the page turn the user just asked for (+1 next, -1 previous, 0 none). Set by
@@ -314,7 +318,11 @@ class HorizontalCandidateComponent :
         pendingPageTurn = if (delta > 0) 1 else if (delta < 0) -1 else 0
         if (delta < 0) {
             if (hasLocalPrev()) {
-                localPageStart = max(0, localPageStart - effectiveLocalPageSize())
+                localPageStart = if (pageStartHistory.isNotEmpty()) {
+                    pageStartHistory.removeAt(pageStartHistory.lastIndex)
+                } else {
+                    0
+                }
                 localPageSize = preferredLocalPageSize(localPageStart)
                 renderCurrentPage()
             } else {
@@ -326,8 +334,7 @@ class HorizontalCandidateComponent :
             // navigating backwards is always local.
         } else if (delta > 0) {
             if (hasLocalNext()) {
-                val nextStart =
-                        min(localPageStart + effectiveLocalPageSize(), lastLocalPageStart())
+                val nextStart = localPageEnd
                 if (isOrphanPage(nextStart) && remoteHasNext) {
                     // The tail page would be too small (e.g. a single leftover candidate) but
                     // the backend has more data: fetch the next slice first and continue from
@@ -337,13 +344,14 @@ class HorizontalCandidateComponent :
                     updatePagingState()
                     return
                 }
+                pageStartHistory.add(localPageStart)
                 localPageStart = nextStart
                 localPageSize = preferredLocalPageSize(localPageStart)
                 renderCurrentPage()
             } else if (remoteHasNext) {
                 // Local history exhausted but the backend has more: pull the next slice and
                 // continue from where the user wanted to go.
-                fetchNextSlice(continueFromStart = localPageStart + effectiveLocalPageSize())
+                fetchNextSlice(continueFromStart = localPageEnd)
                 updatePagingState()
             } else {
                 // Already at the last page: no slice to fetch, nothing will render — same
@@ -388,6 +396,9 @@ class HorizontalCandidateComponent :
             if (pendingOrphanTailStart >= 0) {
                 val fallbackStart = pendingOrphanTailStart
                 pendingOrphanTailStart = -1
+                if (fallbackStart != localPageStart) {
+                    pageStartHistory.add(localPageStart)
+                }
                 localPageStart = fallbackStart
                 localPageSize = preferredLocalPageSize(fallbackStart)
                 renderCurrentPage()
@@ -405,7 +416,10 @@ class HorizontalCandidateComponent :
         val continueFromStart = pendingOrphanTailStart
         pendingOrphanTailStart = -1
         if (continueFromStart >= 0) {
-            localPageStart = min(continueFromStart, lastLocalPageStart())
+            if (continueFromStart != localPageStart) {
+                pageStartHistory.add(localPageStart)
+            }
+            localPageStart = continueFromStart.coerceIn(0, pageCandidates.size)
             localPageSize = preferredLocalPageSize(localPageStart)
             renderCurrentPage()
         } else {
@@ -423,7 +437,7 @@ class HorizontalCandidateComponent :
      */
     private fun maybePrefetchNextSlice() {
         if (prefetchInFlight || !remoteHasNext) return
-        val remaining = pageCandidates.size - (localPageStart + effectiveLocalPageSize())
+        val remaining = pageCandidates.size - localPageEnd
         if (remaining > maxSpanCountPref.getValue().coerceAtLeast(1)) return
         fetchNextSlice()
     }
@@ -486,27 +500,11 @@ class HorizontalCandidateComponent :
 
     private fun preferredLocalPageSize(start: Int): Int {
         val remaining = pageCandidates.size - start
-        if (remaining <= 0) return 0
-        val raw = min(maxSpanCountPref.getValue().coerceAtLeast(1), remaining)
-        // Snap to {5, 3, 1} so the local page never shows 2 or 4 candidates. 4 and 2 break the
-        // visual rhythm of the 巨硬/普通 layout (居中展开的间距假设) and also force the Flexbox
-        // 5-slice layoutMinWidth to compress candidates into non-round widths; 5/3/1 are the only
-        // tiers that look correct and trigger the width-based overflow fallback cleanly (5→3,
-        // 3→1) in onLayoutCompleted.
-        //
-        // Note: snap is computed from `raw` (= min(maxSpan, remaining)), NOT from `remaining` —
-        // a 2-candidate query must show 1, not 3; a 4-candidate query must show 3, not 5. If we
-        // returned 3 when only 2 candidates exist, renderCurrentPage's slice would be capped at
-        // pageCandidates.size and the user would still see 2 (the bug this snap was added to fix).
-        //
-        // Pagination still walks every candidate: 4 candidates → page 1 shows 3, page 2 shows 1;
-        // 7 candidates with maxSpan=5 → 5+1+1 (3 pages). All candidates remain reachable, just
-        // possibly with one extra tap.
-        return when {
-            raw <= 2 -> 1
-            raw <= 4 -> 3
-            else -> 5
-        }
+        // 有几个显示几个。以前把 2 收成 1、4 收成 3，短词查询会只剩一个候选。
+        return org.fcitx.fcitx5.android.input.candidates.CandidatePageWindow.pageSize(
+            remaining,
+            maxSpanCountPref.getValue(),
+        )
     }
 
     /**
@@ -525,30 +523,24 @@ class HorizontalCandidateComponent :
         }
     }
 
-    private fun lastLocalPageStart(): Int {
-        val pageSize = effectiveLocalPageSize()
-        val count = pageCandidates.size
-        if (count <= pageSize) return 0
-        return ((count - 1) / pageSize) * pageSize
-    }
-
     /**
      * Whether a page starting at [start] would display fewer than half of the per-page capacity
      * (an "orphan" tail, e.g. the lonely 1-item last page when words are wide).
      */
     private fun isOrphanPage(start: Int): Boolean {
-        val remaining = pageCandidates.size - start
-        if (remaining <= 0) return false
-        val capacity = effectiveLocalPageSize().coerceAtLeast(1)
-        val size = min(maxSpanCountPref.getValue().coerceAtLeast(1), remaining)
-        return size < (capacity + 1) / 2
+        val hideEnglish = LatinCandidate.hidesInIme(currentImeName())
+        val page = org.fcitx.fcitx5.android.input.candidates.CandidatePageWindow.fill(
+            pageCandidates, start, maxSpanCountPref.getValue().coerceAtLeast(1), hideEnglish,
+        )
+        if (page.words.isEmpty()) return false
+        val capacity = maxSpanCountPref.getValue().coerceAtLeast(1)
+        return page.words.size < (capacity + 1) / 2
     }
 
-    private fun hasLocalPrev(): Boolean = localPageStart > 0
+    private fun hasLocalPrev(): Boolean = localPageStart > 0 || pageStartHistory.isNotEmpty()
 
     private fun hasLocalNext(): Boolean {
-        return pageCandidates.isNotEmpty() &&
-                localPageStart + effectiveLocalPageSize() < pageCandidates.size
+        return pageCandidates.isNotEmpty() && localPageEnd < pageCandidates.size
     }
 
     private fun hasPrevPage(): Boolean = hasLocalPrev() || remoteHasPrev
@@ -568,19 +560,22 @@ class HorizontalCandidateComponent :
         secondLayoutPassDone = false
         secondLayoutPassNeeded = fillStyle == AutoFillWidth
         val pageSize = effectiveLocalPageSize()
-        localPageStart = localPageStart.coerceIn(0, lastLocalPageStart())
-        val end = min(localPageStart + pageSize, pageCandidates.size)
-        val slice =
-                if (pageCandidates.isEmpty()) emptyArray()
-                else pageCandidates.copyOfRange(localPageStart, end)
+        localPageStart = localPageStart.coerceIn(0, (pageCandidates.size - 1).coerceAtLeast(0))
         val hideEnglish = LatinCandidate.hidesInIme(currentImeName())
-        val dropped = LatinCandidate.drop(slice, hideEnglish, localPageStart)
-        // 过滤后展开列表从本页原始窗口之后开始，避免栏上已显示的字再出现，
-        // 也避免把本页丢掉的英文词按可见个数错位取回来。
-        expandedStart = if (hideEnglish) end else -1
+        val page = org.fcitx.fcitx5.android.input.candidates.CandidatePageWindow.fill(
+            pageCandidates, localPageStart, pageSize, hideEnglish,
+        )
+        localPageEnd = page.endExclusive
+        // 可见词不够且后面还有数据：先画出已有的，同时补拉，到了再重画满一页。
+        if (page.words.size < pageSize && remoteHasNext) {
+            fetchNextSlice(continueFromStart = localPageStart)
+        }
+        val dropped = LatinCandidate.Dropped(page.words, page.engineIndices)
+        // 展开列表从本页消耗完的位置开始，避免栏上已显示的字再出现。
+        expandedStart = if (hideEnglish) localPageEnd else -1
         Timber.d(
-            "CandSync: renderPage start=%d pageSize=%d slice=%d shown=%d pool=%d",
-            localPageStart, pageSize, slice.size, dropped.words.size, pageCandidates.size
+            "CandSync: renderPage start=%d pageSize=%d shown=%d end=%d pool=%d",
+            localPageStart, pageSize, dropped.words.size, localPageEnd, pageCandidates.size
         )
         // 英文：空格上屏已打字母 → 不高亮假首选，并用线性排列，避免巨硬居中把第 1 词做成「主角」。
         val englishIme = org.fcitx.fcitx5.android.data.prefs.EnglishInputMode.isEnglishIme(currentImeName())
@@ -712,10 +707,8 @@ class HorizontalCandidateComponent :
                         // properly-sized words.
                         if (cnt > 0 && view.width > 0 && localPageSize > 1) {
                             if (totalWidth > view.width) {
-                                val nextSize = when {
-                                    localPageSize > 3 -> 3
-                                    else -> 1
-                                }
+                                // 一次少一个：5 个短词放得下就不要直接掉到 3 或 1。
+                                val nextSize = localPageSize - 1
                                 if (nextSize < localPageSize) {
                                     // 先藏住这一帧过宽的候选，避免「先画出 5/4 个、再回退成 3 个」
                                     // 的闪一下；下一帧渲染到正确档位（3/1）后由下方稳定分支恢复可见。
@@ -885,6 +878,8 @@ class HorizontalCandidateComponent :
                 if (total >= 0) total > candidates.size
                 else candidates.size >= prefetchSliceLimit
         localPageStart = 0
+        localPageEnd = 0
+        pageStartHistory.clear()
         pendingLocalPageSize = -1
         pendingOrphanTailStart = -1
         // A new query swaps the whole word list; that is not a page turn and must never animate.
